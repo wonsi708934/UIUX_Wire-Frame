@@ -1,0 +1,20 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="96" height="63.1813" viewBox="0 0 96 63.1813" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="tent">
+<path id="Vector" d="M0 57.55C19 51.55 73 51.55 96 57.55C83 64.55 21 65.55 0 57.55Z" fill="#6F8986"/>
+<path id="Vector_2" d="M6 53.55L40 0.55002L58 3.55002L91 55.55L6 53.55Z" fill="#B7A174" stroke-width="1.1" stroke-linejoin="round" stroke="#7F826F"/>
+<path id="Vector_3" d="M6 53.55L40 0.55002L60 55.55L6 53.55Z" fill="#C4AC7D" stroke-width="1.1" stroke-linejoin="round" stroke="#7F826F"/>
+<path id="Vector_4" d="M19 53.55L40 17.55L50 54.55L19 53.55Z" fill="#667575"/>
+<path id="Vector_5" d="M40 15.55L50 53.55L41 49.55L36 27.55L40 15.55Z" fill="#D9BC83"/>
+<path id="Vector_6" d="M40 3.55002L57 52.55" stroke-linecap="round" stroke="#E0C697"/>
+<path id="Vector_7" d="M46 34.55C46 38.5283 47.5804 42.3436 50.3934 45.1566C53.2064 47.9697 57.0218 49.55 61 49.55C64.9782 49.55 68.7936 47.9697 71.6066 45.1566C74.4196 42.3436 76 38.5283 76 34.55C76 30.5718 74.4196 26.7565 71.6066 23.9434C68.7936 21.1304 64.9782 19.55 61 19.55C57.0218 19.55 53.2064 21.1304 50.3934 23.9434C47.5804 26.7565 46 30.5718 46 34.55Z" fill="url(#paint0_radial_0_101)"/>
+<path id="Vector_8" d="M58 29.55V26.55C58 23.55 63 23.55 63 26.55V29.55" stroke-linecap="round" stroke="#6F7770"/>
+<path id="Vector_9" d="M57 29.55H64L65 38.55H56L57 29.55Z" fill="#F1D293" stroke-linejoin="round" stroke="#94876B"/>
+<path id="Vector_10" d="M56 29.55H65M56 39.55H65" stroke-width="1.2" stroke-linecap="round" stroke="#8D8167"/>
+</g>
+<defs>
+<radialGradient id="paint0_radial_0_101" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(61 34.55) scale(15)">
+<stop stop-color="#F4D699" stop-opacity="0.38"/>
+<stop offset="1" stop-color="#F4D699" stop-opacity="0"/>
+</radialGradient>
+</defs>
+</svg>

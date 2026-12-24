@@ -1,0 +1,108 @@
+0 verbose cli C:\Program Files\nodejs\node.exe C:\Program Files\nodejs\node_modules\npm\bin\npm-cli.js
+1 info using npm@11.19.1
+2 info using node@v24.22.0
+3 silly config load:file:C:\Program Files\nodejs\node_modules\npm\npmrc
+4 silly config load:file:C:\UIUX_Wire-Frame\.figma-build\.npmrc
+5 silly config load:file:C:\Users\SBS\.npmrc
+6 silly config load:file:C:\UIUX_Wire-Frame\.figma-build\etc\npmrc
+7 verbose title npm install pretendard@1.3.9 playwright-core
+8 verbose argv "install" "--prefix" ".figma-build" "--cache" ".figma-build/npm-cache" "pretendard@1.3.9" "playwright-core"
+9 verbose logfile logs-max:10 dir:C:\UIUX_Wire-Frame\.figma-build\npm-cache\_logs\2026-12-24T03_34_04_650Z-
+10 verbose logfile C:\UIUX_Wire-Frame\.figma-build\npm-cache\_logs\2026-12-24T03_34_04_650Z-debug-0.log
+11 silly logfile done cleaning log files
+12 silly packumentCache heap:4496293888 maxSize:1124073472 maxEntrySize:562036736
+13 silly idealTree buildDeps
+14 silly fetch manifest pretendard@1.3.9
+15 silly packumentCache full:https://registry.npmjs.org/pretendard cache-miss
+16 http fetch GET 200 https://registry.npmjs.org/pretendard 84ms (cache miss)
+17 silly packumentCache full:https://registry.npmjs.org/pretendard set size:undefined disposed:false
+18 silly fetch manifest playwright-core@*
+19 silly packumentCache full:https://registry.npmjs.org/playwright-core cache-miss
+20 http fetch GET 200 https://registry.npmjs.org/playwright-core 194ms (cache miss)
+21 silly packumentCache full:https://registry.npmjs.org/playwright-core set size:undefined disposed:false
+22 silly placeDep ROOT playwright-core@1.66.1 OK for:  want: *
+23 silly placeDep ROOT pretendard@1.3.9 OK for:  want: 1.3.9
+24 silly reify moves {}
+25 silly audit bulk request {
+25 silly audit   '@jridgewell/gen-mapping': [ '0.3.13' ],
+25 silly audit   '@jridgewell/remapping': [ '2.3.5' ],
+25 silly audit   '@jridgewell/resolve-uri': [ '3.1.3' ],
+25 silly audit   '@jridgewell/sourcemap-codec': [ '1.6.0' ],
+25 silly audit   '@jridgewell/trace-mapping': [ '0.3.31' ],
+25 silly audit   '@parcel/watcher': [ '2.6.0' ],
+25 silly audit   '@parcel/watcher-android-arm64': [ '2.6.0' ],
+25 silly audit   '@parcel/watcher-darwin-arm64': [ '2.6.0' ],
+25 silly audit   '@parcel/watcher-darwin-x64': [ '2.6.0' ],
+25 silly audit   '@parcel/watcher-freebsd-x64': [ '2.6.0' ],
+25 silly audit   '@parcel/watcher-linux-arm-glibc': [ '2.6.0' ],
+25 silly audit   '@parcel/watcher-linux-arm-musl': [ '2.6.0' ],
+25 silly audit   '@parcel/watcher-linux-arm64-glibc': [ '2.6.0' ],
+25 silly audit   '@parcel/watcher-linux-arm64-musl': [ '2.6.0' ],
+25 silly audit   '@parcel/watcher-linux-x64-glibc': [ '2.6.0' ],
+25 silly audit   '@parcel/watcher-linux-x64-musl': [ '2.6.0' ],
+25 silly audit   '@parcel/watcher-win32-arm64': [ '2.6.0' ],
+25 silly audit   '@parcel/watcher-win32-x64': [ '2.6.0' ],
+25 silly audit   '@tailwindcss/cli': [ '4.2.1' ],
+25 silly audit   '@tailwindcss/node': [ '4.2.1' ],
+25 silly audit   '@tailwindcss/oxide': [ '4.2.1' ],
+25 silly audit   '@tailwindcss/oxide-android-arm64': [ '4.2.1' ],
+25 silly audit   '@tailwindcss/oxide-darwin-arm64': [ '4.2.1' ],
+25 silly audit   '@tailwindcss/oxide-darwin-x64': [ '4.2.1' ],
+25 silly audit   '@tailwindcss/oxide-freebsd-x64': [ '4.2.1' ],
+25 silly audit   '@tailwindcss/oxide-linux-arm-gnueabihf': [ '4.2.1' ],
+25 silly audit   '@tailwindcss/oxide-linux-arm64-gnu': [ '4.2.1' ],
+25 silly audit   '@tailwindcss/oxide-linux-arm64-musl': [ '4.2.1' ],
+25 silly audit   '@tailwindcss/oxide-linux-x64-gnu': [ '4.2.1' ],
+25 silly audit   '@tailwindcss/oxide-linux-x64-musl': [ '4.2.1' ],
+25 silly audit   '@tailwindcss/oxide-wasm32-wasi': [ '4.2.1' ],
+25 silly audit   '@tailwindcss/oxide-win32-arm64-msvc': [ '4.2.1' ],
+25 silly audit   '@tailwindcss/oxide-win32-x64-msvc': [ '4.2.1' ],
+25 silly audit   'detect-libc': [ '2.1.2' ],
+25 silly audit   'enhanced-resolve': [ '5.27.3' ],
+25 silly audit   'graceful-fs': [ '4.2.12' ],
+25 silly audit   'is-extglob': [ '2.1.1' ],
+25 silly audit   'is-glob': [ '4.0.3' ],
+25 silly audit   jiti: [ '2.7.0' ],
+25 silly audit   lightningcss: [ '1.31.1' ],
+25 silly audit   'lightningcss-android-arm64': [ '1.31.1' ],
+25 silly audit   'lightningcss-darwin-arm64': [ '1.31.1' ],
+25 silly audit   'lightningcss-darwin-x64': [ '1.31.1' ],
+25 silly audit   'lightningcss-freebsd-x64': [ '1.31.1' ],
+25 silly audit   'lightningcss-linux-arm-gnueabihf': [ '1.31.1' ],
+25 silly audit   'lightningcss-linux-arm64-gnu': [ '1.31.1' ],
+25 silly audit   'lightningcss-linux-arm64-musl': [ '1.31.1' ],
+25 silly audit   'lightningcss-linux-x64-gnu': [ '1.31.1' ],
+25 silly audit   'lightningcss-linux-x64-musl': [ '1.31.1' ],
+25 silly audit   'lightningcss-win32-arm64-msvc': [ '1.31.1' ],
+25 silly audit   'lightningcss-win32-x64-msvc': [ '1.31.1' ],
+25 silly audit   'magic-string': [ '0.30.21' ],
+25 silly audit   mri: [ '1.2.0' ],
+25 silly audit   'node-addon-api': [ '7.1.1' ],
+25 silly audit   picocolors: [ '1.1.1' ],
+25 silly audit   picomatch: [ '4.0.7' ],
+25 silly audit   'source-map-js': [ '1.3.0' ],
+25 silly audit   tailwindcss: [ '4.2.1' ],
+25 silly audit   tapable: [ '2.3.6' ],
+25 silly audit   'playwright-core': [ '1.66.1' ],
+25 silly audit   pretendard: [ '1.3.9' ]
+25 silly audit }
+26 http cache pretendard@https://registry.npmjs.org/pretendard/-/pretendard-1.3.9.tgz 0ms (cache hit)
+27 http cache playwright-core@https://registry.npmjs.org/playwright-core/-/playwright-core-1.66.1.tgz 0ms (cache hit)
+28 silly tarball no local data for pretendard@https://registry.npmjs.org/pretendard/-/pretendard-1.3.9.tgz. Extracting by manifest.
+29 silly tarball no local data for playwright-core@https://registry.npmjs.org/playwright-core/-/playwright-core-1.66.1.tgz. Extracting by manifest.
+30 http fetch POST 200 https://registry.npmjs.org/-/npm/v1/security/advisories/bulk 149ms
+31 silly audit report {}
+32 http fetch GET 200 https://registry.npmjs.org/playwright-core/-/playwright-core-1.66.1.tgz 705ms (cache miss)
+33 http fetch GET 200 https://registry.npmjs.org/pretendard/-/pretendard-1.3.9.tgz 6079ms (cache miss)
+34 silly ADD node_modules/pretendard
+35 silly ADD node_modules/playwright-core
+36 warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+36 warn install-scripts   @parcel/watcher@2.6.0 (install: node-gyp rebuild)
+36 warn install-scripts
+36 warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+37 verbose cwd C:\UIUX_Wire-Frame
+38 verbose os Windows_NT 10.0.19045
+39 verbose node v24.22.0
+40 verbose npm  v11.19.1
+41 verbose exit 0
+42 info ok

@@ -1,0 +1,109 @@
+@import "tailwindcss" source(none);
+@source "../app/index.html";
+
+@font-face {
+  font-family: Pretendard;
+  src: url("./assets/pretendard-variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  font-family: Pretendard, "Malgun Gothic", sans-serif;
+  color: #292927;
+  background: #edf1ed;
+}
+
+body {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  overscroll-behavior: none;
+}
+
+#viewport {
+  position: relative;
+  width: 360px;
+  height: 660px;
+  overflow: hidden;
+  background: #fafafa;
+  box-shadow: 0 16px 54px #30463924;
+}
+
+.canvas {
+  position: absolute;
+  width: 360px;
+  height: var(--screen-height, 660px);
+  overflow: hidden;
+  transform: scale(var(--screen-scale, 1));
+  transform-origin: top left;
+}
+
+.screen-enter { animation: screen-enter 220ms ease-out both; }
+.splash-dissolve { animation: screen-enter 1.7s ease-out both; }
+@keyframes screen-enter { from { opacity: 0; } to { opacity: 1; } }
+
+.system-chrome { pointer-events: none; }
+.system-chrome [data-control] { pointer-events: auto; }
+[data-control] { cursor: pointer; touch-action: manipulation; }
+[data-control]:focus-visible { outline: 2px solid #246954; outline-offset: -3px; }
+.unlinked-active { outline: 2px solid #848986; outline-offset: -2px; border-radius: 6px; }
+[data-name="메뉴 / 내 기록"].unlinked-active,
+[data-name="메뉴 / 나의 서식지"].unlinked-active {
+  border-radius: 0;
+  outline: 0;
+  background: linear-gradient(#848986, #848986) top center / 34px 2px no-repeat;
+}
+
+[data-scroll] { overscroll-behavior: contain; scrollbar-width: none; }
+[data-scroll]::-webkit-scrollbar { display: none; }
+
+.modal-layer { position: absolute; z-index: 20; inset: 0; }
+.modal-backdrop { position: absolute; inset: 0; background: #00000061; }
+.modal-sheet { position: absolute; inset: auto 0 0; width: 360px; }
+.modal-animal { position: absolute; top: 140px; left: 16px; width: 328px; height: 442px; }
+.modal-indicator { position: absolute; bottom: 7px; left: 118px; width: 124px; height: 5px; border-radius: 3px; background: #292927; pointer-events: none; }
+
+.theme-card[aria-pressed="true"] {
+  background: #eaf4ee;
+  box-shadow: inset 0 0 0 1px #cbe6d9, 0 0 4px #234b361a;
+}
+.theme-card[aria-pressed="false"] {
+  background: white;
+  box-shadow: 0 1px 4px #234b360a;
+}
+
+.active-filter { background: #161a1d !important; border-color: #161a1d !important; color: white !important; }
+.inactive-filter { background: white !important; border-color: #e0e5e9 !important; color: #606c7a !important; }
+.active-filter p, .inactive-filter p { color: inherit !important; }
+
+.lesson-task [data-checkmark] { display: grid; place-items: center; color: white; font-size: 16px; font-weight: bold; }
+.lesson-task.is-current [data-checkmark] { border-color: #0d8c5f; border-width: 1.5px; }
+.lesson-task.is-done [data-checkmark] { border-color: #0d8c5f; background: #0d8c5f; }
+.cert-ready { background: #292927 !important; }
+.cert-ready p { color: white !important; }
+.lesson-review {
+  width: 328px;
+  margin-top: -8px;
+  padding: 2px 12px 8px;
+  font-size: 14px;
+}
+.lesson-review label { display: flex; align-items: center; min-height: 40px; gap: 9px; cursor: pointer; }
+.lesson-review input { width: 18px; height: 18px; accent-color: #0d8c5f; }
+.voice-bar { display: flex; align-items: center; gap: 10px; width: 328px; padding: 8px 10px; font-size: 12px; border-radius: 9px; background: #e1f0e9; }
+.voice-bar button { min-height: 30px; padding: 3px 8px; border-radius: 6px; background: #fff; cursor: pointer; }
+.lesson-image { inset: 0; display: grid; place-items: center; padding: 16px; pointer-events: none; }
+.lesson-image img { width: 100%; border-radius: 12px; }
+.lesson-image button { justify-self: end; padding: 8px 13px; margin-bottom: 8px; border-radius: 6px; background: white; cursor: pointer; }
+.lesson-image > div { pointer-events: auto; display: grid; }
+
+.ocean-home { transform: scale(1.007); transform-origin: top left; }
+.ocean-scene { position: absolute; inset: 0 0 62px; background: linear-gradient(#dceef1 0 31%, #a4cdd3 56%, #79bbc4); }
+.ocean-art { position: absolute !important; top: 194px; left: 0; border-radius: 0 !important; transform: scale(1.185); transform-origin: top left; }
+.ocean-animal { position: absolute; top: 369px; width: 108px; min-height: 36px; border-radius: 18px; background: #fffbef; font-size: 14px; font-weight: 600; }
+.ocean-animal:first-of-type { left: 48px; }
+.ocean-animal:last-of-type { right: 43px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .screen-enter, .splash-dissolve { animation: none; }
+}

@@ -1,0 +1,17 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="114.8" height="46.8" viewBox="0 0 114.8 46.8" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="left-polar-iceberg">
+<path id="Vector" d="M0.4 23.4L10.4 18.4L19.4 16.4L30.4 1.4C31.7333 0.0666667 33.4 0.0666667 35.4 1.4L44.4 9.4L53.4 6.4C55.4 5.73333 57.4 6.73333 59.4 9.4L70.4 19.4H84.4L93.4 27.4L103.4 30.4L114.4 39.4C101.733 44.0667 87.4 46.4 71.4 46.4L37.4 44.4L15.4 46.4L0.4 41.4V23.4Z" fill="url(#paint0_linear_0_246)" stroke-width="0.8" stroke-linejoin="round" stroke="#9EBBC6"/>
+<path id="Vector_2" opacity="0.8" d="M10.4 19.4L20.4 17.4L32.4 1.4L43.4 11.4L54.4 7.4L67.4 20.4L55.4 16.4L47.4 18.4L34.4 9.4L25.4 21.4L17.4 22.4L10.4 19.4Z" fill="white"/>
+<path id="Vector_3" d="M34.4 9.4L42.4 22.4V34.4L54.4 43.4L37.4 40.4L27.4 42.4L28.4 26.4L34.4 9.4Z" fill="#CEE3E8"/>
+<path id="Vector_4" d="M57.4 10.4L70.4 21.4H83.4L91.4 29.4L100.4 32.4L110.4 38.4L86.4 39.4L77.4 32.4H65.4L57.4 10.4Z" fill="#D8E9EB"/>
+<path id="Vector_5" d="M32.4 11.4L29.4 24.4L25.4 30.4M45.4 21.4L52.4 26.4L54.4 33.4M74.4 25.4L79.4 31.4L88.4 33.4" stroke-width="0.65" stroke-linecap="round" stroke="#B1CAD1"/>
+<path id="Vector_6" opacity="0.85" d="M0.4 37.4C11.0667 35.4 20.7333 35.7333 29.4 38.4C38.0667 41.0667 46.7333 41.0667 55.4 38.4C63.4 35.7333 72.7333 35.7333 83.4 38.4C94.0667 41.0667 103.733 41.4 112.4 39.4C99.0667 42.0667 86.0667 43.0667 73.4 42.4L39.4 41.4L16.4 43.4L0.4 40.4V37.4Z" fill="#F7FAF3"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_246" x1="29.4" y1="5.4" x2="65.4" y2="49.4" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFFEF6"/>
+<stop offset="0.55" stop-color="#F0F7F3"/>
+<stop offset="1" stop-color="#C5DFE4"/>
+</linearGradient>
+</defs>
+</svg>

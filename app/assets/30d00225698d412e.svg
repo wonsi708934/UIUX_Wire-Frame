@@ -1,0 +1,13 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="360" height="137.248" viewBox="0 0 360 137.248" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="distant-hills">
+<path id="Vector" d="M0 39.3002C31.7143 27.2715 56.5714 32.4266 84.8571 27.2715C115.714 20.3979 134.571 -3.65958 162.857 1.49559C192.857 4.93237 214.286 35.8634 241.714 30.7082C279.429 23.8347 309.429 -7.09637 334.286 1.49559C345.429 4.93237 353.143 10.0875 360 13.5243V137.248H0V39.3002Z" fill="#C5CDB5"/>
+<path id="Vector_2" d="M0 1.49521H360V77.1044C293.143 66.7941 247.714 68.5125 189.429 71.9492C117.429 68.5125 54.8571 65.0757 0 78.8228V1.49521Z" fill="url(#paint0_linear_0_156)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_156" x1="0" y1="-0.22318" x2="0" y2="75.386" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F8EDD9" stop-opacity="0"/>
+<stop offset="0.5" stop-color="#F8EDD9" stop-opacity="0.48"/>
+<stop offset="1" stop-color="#F8EDD9" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>

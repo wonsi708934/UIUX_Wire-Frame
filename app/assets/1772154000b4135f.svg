@@ -1,0 +1,18 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="238.27" height="84.4169" viewBox="0 0 238.27 84.4169" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="ocean">
+<path id="Vector" d="M0 0.551943C37.6216 -0.23184 54.081 2.11951 85.4323 0.551943C116.784 -1.01562 138.73 1.33573 165.378 0.551943C192.027 -0.23184 212.405 -0.23184 238.27 1.33573V84.4167H0V0.551943Z" fill="url(#paint0_linear_0_226)"/>
+<path id="Vector_2" d="M0 1.33587H238.27V84.4169H0V1.33587Z" fill="url(#paint1_radial_0_226)"/>
+<path id="Vector_3" opacity="0.2" d="M0 17.012C41.5405 10.7417 70.5405 20.9309 108.946 14.6606C147.351 8.39036 190.459 12.3093 238.27 16.2282V22.4985C195.946 18.5795 155.973 21.7147 114.432 20.9309C72.8918 20.1471 34.4864 17.7958 0 23.2822V17.012Z" fill="#E2EFEB"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_226" x1="0" y1="0.551943" x2="0" y2="84.4167" gradientUnits="userSpaceOnUse">
+<stop stop-color="#BBDCE1"/>
+<stop offset="0.52" stop-color="#A9D3D7"/>
+<stop offset="1" stop-color="#92C5CA"/>
+</linearGradient>
+<radialGradient id="paint1_radial_0_226" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(171.554 47.0304) scale(154.876 54.0026)">
+<stop stop-color="#D9E9D5" stop-opacity="0.34"/>
+<stop offset="1" stop-color="#D9E9D5" stop-opacity="0"/>
+</radialGradient>
+</defs>
+</svg>

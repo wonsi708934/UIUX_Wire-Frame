@@ -1,0 +1,13 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="360" height="598" viewBox="0 0 360 598" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="sky">
+<path id="Vector" d="M360 0H0V598H360V0Z" fill="url(#paint0_linear_0_143)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_143" x1="0" y1="0" x2="0" y2="281.816" gradientUnits="userSpaceOnUse">
+<stop stop-color="#D5CCDF"/>
+<stop offset="0.46" stop-color="#EED8D4"/>
+<stop offset="0.79" stop-color="#F6E5D2"/>
+<stop offset="1" stop-color="#F8EFD9"/>
+</linearGradient>
+</defs>
+</svg>

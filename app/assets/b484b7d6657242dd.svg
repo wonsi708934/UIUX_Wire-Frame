@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="238.27" height="38.4054" viewBox="0 0 238.27 38.4054" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="sky">
+<path id="Vector" d="M0 0H238.27V38.4054H0V0Z" fill="url(#paint0_linear_0_268)"/>
+<path id="Vector_2" opacity="0.23" d="M0 8.62161C29 2.35135 46.2432 13.3243 72.8918 10.1892C99.5404 7.05405 118.351 3.91891 144.216 9.40539C170.081 14.8919 200.648 14.1081 238.27 5.48648V18.027C197.513 23.5135 173.216 18.027 141.865 19.5946C110.513 21.1621 80.7296 24.2973 53.2972 18.8108C25.8648 13.3243 19.5946 18.8108 0 21.1621V8.62161Z" fill="white"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_268" x1="0" y1="0" x2="0" y2="38.4054" gradientUnits="userSpaceOnUse">
+<stop stop-color="#DCECF2"/>
+<stop offset="1" stop-color="#F1F6EF"/>
+</linearGradient>
+</defs>
+</svg>

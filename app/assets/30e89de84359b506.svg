@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="360" height="598" viewBox="0 0 360 598" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="evening-sky">
+<path id="Vector" d="M0 0H360V598H0V0Z" fill="url(#paint0_linear_0_44)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_44" x1="0" y1="0" x2="0" y2="270" gradientUnits="userSpaceOnUse">
+<stop stop-color="#93A6C4"/>
+<stop offset="1" stop-color="#C3C7D9"/>
+</linearGradient>
+</defs>
+</svg>

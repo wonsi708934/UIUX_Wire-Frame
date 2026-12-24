@@ -1,0 +1,10 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="check / &#236;&#132;&#160;&#237;&#131;&#157;&#235;&#144;&#168;">
+<mask id="mask0_0_252" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="20" height="20">
+<rect id="Bounding box" width="20" height="20" fill="#D9D9D9"/>
+</mask>
+<g mask="url(#mask0_0_252)">
+<path id="check" d="M7.95837 15.667L2.54171 10.2503L4.41671 8.37533L7.95837 11.917L15.5834 4.29199L17.4584 6.16699L7.95837 15.667Z" fill="#54A884"/>
+</g>
+</g>
+</svg>
