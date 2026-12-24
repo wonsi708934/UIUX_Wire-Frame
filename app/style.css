@@ -2581,23 +2581,6 @@ body {
   height: 18px;
   accent-color: #0d8c5f;
 }
-.voice-bar {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  width: 328px;
-  padding: 8px 10px;
-  font-size: 12px;
-  border-radius: 9px;
-  background: #e1f0e9;
-}
-.voice-bar button {
-  min-height: 30px;
-  padding: 3px 8px;
-  border-radius: 6px;
-  background: #fff;
-  cursor: pointer;
-}
 .lesson-image {
   inset: 0;
   display: grid;

@@ -40,7 +40,6 @@ const state = {
 };
 let activeModal;
 let lastActiveControl;
-let voiceInput;
 let splashTimer;
 
 function saveProgress() {
@@ -126,10 +125,6 @@ function enterFrom(route) {
 
 function show(route, dissolve = false) {
   clearTimeout(splashTimer);
-  if (voiceInput) {
-    voiceInput.abort();
-    voiceInput = null;
-  }
   closeModal(false);
   state.route = route;
   const name = route === "habitat" ? `habitat-${periodNames[state.time]}` : route;
@@ -365,12 +360,11 @@ function setupTutorial() {
     certificate.firstElementChild.textContent = state.certified ? "인증 완료" : "완료 인증하기";
   }
 
-  function check(index, fromVoice = false) {
+  function check(index) {
     if (index !== state.tasks || index >= tasks.length) return;
     state.tasks += 1;
     saveProgress();
     update();
-    if (fromVoice) tasks[index].scrollIntoView({ block: "nearest" });
     announce(`활동 ${index + 1} 완료`);
   }
 
@@ -400,50 +394,8 @@ function setupTutorial() {
     layer(12735).textContent = "핸즈프리 모드";
     layer(12735).style.left = "50%";
     layer(12735).style.translate = "-50% 0";
-    addVoiceControl(layer(12895), () => check(state.tasks, true));
   }
   update();
-}
-
-function addVoiceControl(section, next) {
-  const bar = document.createElement("div");
-  const microphone = document.createElement("button");
-  const hint = document.createElement("span");
-  bar.className = "voice-bar";
-  microphone.textContent = "음성 시작";
-  hint.textContent = "“다음” 또는 “완료”라고 말해 보세요.";
-  bar.append(microphone, hint);
-  section.firstElementChild.after(bar);
-  control(microphone, () => {
-    if (voiceInput) {
-      voiceInput.stop();
-      return;
-    }
-    const Recognition = window.SpeechRecognition ?? window.webkitSpeechRecognition;
-    if (!Recognition) {
-      hint.textContent = "이 브라우저에서는 활동을 눌러 진행해 주세요.";
-      return;
-    }
-    const recognition = new Recognition();
-    recognition.lang = "ko-KR";
-    recognition.continuous = true;
-    recognition.onresult = event => {
-      const transcript = event.results[event.resultIndex][0].transcript;
-      if (/다음|완료/.test(transcript)) next();
-    };
-    recognition.onerror = () => { hint.textContent = "마이크를 사용할 수 없어요. 활동을 눌러 진행해 주세요."; };
-    recognition.onend = () => {
-      if (voiceInput === recognition) voiceInput = null;
-      microphone.textContent = "음성 시작";
-    };
-    try {
-      recognition.start();
-      voiceInput = recognition;
-      microphone.textContent = "음성 종료";
-    } catch {
-      hint.textContent = "음성 인식을 시작하지 못했어요.";
-    }
-  });
 }
 
 function openMode(selected) {
