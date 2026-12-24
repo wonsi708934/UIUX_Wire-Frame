@@ -495,9 +495,8 @@ window.addEventListener("popstate", () => {
   show(routes.has(route) ? route : state.theme ? "home" : "onboarding");
 });
 
-const requestedRoute = location.hash.slice(1);
-if (routes.has(requestedRoute) && (state.theme || requestedRoute === "onboarding")) {
-  navigate(requestedRoute, { replace: true });
+if (location.hash === "#onboarding") {
+  navigate("onboarding", { replace: true });
 } else {
-  show("splash");
+  navigate("splash", { replace: true });
 }
