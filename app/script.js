@@ -147,7 +147,7 @@ function show(route, dissolve = false) {
 }
 
 function setupSplash() {
-  const next = dissolve => navigate(state.theme ? "home" : "onboarding", { replace: true, dissolve });
+  const next = dissolve => navigate("onboarding", { replace: true, dissolve });
   control(screen.firstElementChild, () => next(false), "틈새로 시작하기");
   splashTimer = setTimeout(() => next(true), splashHoldMs);
 }
