@@ -218,9 +218,8 @@ function setupHome() {
     themePicker(panel, "sheet", state.theme ?? "field", () => show("home"));
   }, "테마 선택");
   control(layer(13673), grayLine, "알림");
-  const continueMission = layer(13696);
-  control(continueMission, () => enterFrom("tutorial"));
-  control(layer(13698), () => continueMission.click());
+  control(layer(13696), () => enterFrom("tutorial"));
+  control(layer(13698), grayLine);
   control(layer(13747), () => enterFrom("habitat"));
   control(layer(13750), () => enterFrom("habitat"), "나의 서식지 열기");
   update();
