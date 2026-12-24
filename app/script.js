@@ -1,7 +1,6 @@
 "use strict";
 
 const viewport = document.querySelector("#viewport");
-const canvas = document.querySelector("#canvas");
 const screen = document.querySelector("#screen");
 const overlay = document.querySelector("#overlay");
 const statusMessage = document.querySelector("#status-message");
@@ -90,18 +89,6 @@ function grayLine(element) {
   announce("연결된 화면이 없습니다.");
 }
 
-function fitScreen() {
-  const height = state.route === "onboarding" ? 741 : 660;
-  const narrow = window.innerWidth <= 520;
-  const availableWidth = window.innerWidth - (narrow ? 0 : 40);
-  const availableHeight = window.innerHeight - (narrow ? 0 : 40);
-  const scale = Math.min(availableWidth / 360, availableHeight / height, 1.16);
-  viewport.style.width = `${360 * scale}px`;
-  viewport.style.height = `${height * scale}px`;
-  canvas.style.setProperty("--screen-height", `${height}px`);
-  canvas.style.setProperty("--screen-scale", scale);
-}
-
 function navigate(route, { replace = false, dissolve = false } = {}) {
   if (route !== state.route || replace) {
     const method = replace ? "replaceState" : "pushState";
@@ -129,7 +116,7 @@ function show(route, dissolve = false) {
   state.route = route;
   const name = route === "habitat" ? `habitat-${periodNames[state.time]}` : route;
   screen.replaceChildren(template(name));
-  fitScreen();
+  viewport.classList.toggle("is-onboarding", route === "onboarding");
   screen.firstElementChild.classList.add(dissolve ? "splash-dissolve" : "screen-enter");
 
   for (const item of screen.querySelectorAll('[data-name^="메뉴 / "]')) {
@@ -489,7 +476,6 @@ document.addEventListener("keydown", event => {
     first.focus();
   }
 });
-window.addEventListener("resize", fitScreen);
 window.addEventListener("popstate", () => {
   const route = history.state?.route;
   show(routes.has(route) ? route : state.theme ? "home" : "onboarding");

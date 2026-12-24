@@ -2423,9 +2423,15 @@
   background: #edf1ed;
 }
 body {
-  min-height: 100dvh;
+  margin: 0;
+}
+.stage {
+  width: min(1920px, 100%);
+  height: 100vh;
+  margin-inline: auto;
   display: grid;
-  place-items: center;
+  place-items: safe center;
+  overflow: auto;
   overscroll-behavior: none;
 }
 #viewport {
@@ -2436,13 +2442,13 @@ body {
   background: #fafafa;
   box-shadow: 0 16px 54px #30463924;
 }
+#viewport.is-onboarding {
+  height: 741px;
+}
 .canvas {
   position: absolute;
-  width: 360px;
-  height: var(--screen-height, 660px);
+  inset: 0;
   overflow: hidden;
-  transform: scale(var(--screen-scale, 1));
-  transform-origin: top left;
 }
 .screen-enter {
   animation: screen-enter 220ms ease-out both;
