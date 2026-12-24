@@ -2523,37 +2523,11 @@ body {
 }
 .theme-card[aria-pressed="true"] {
   background: #eaf4ee;
-  border: 1px solid #cbe6d9;
-  box-shadow: 0 0 4px #234b361a;
+  box-shadow: inset 0 0 0 1px #cbe6d9, 0 0 4px #234b361a;
 }
 .theme-card[aria-pressed="false"] {
   background: white;
-  border: 1px solid transparent;
   box-shadow: 0 1px 4px #234b360a;
-}
-.theme-check {
-  display: grid;
-  place-items: center;
-  width: 20px;
-  height: 20px;
-  flex: 0 0 20px;
-  border-radius: 50%;
-  color: transparent;
-  border: 1.5px solid #c6c9c8;
-  font-size: 13px;
-  font-weight: 800;
-}
-.theme-card[aria-pressed="true"] .theme-check {
-  background: #0d8c5f;
-  border-color: #0d8c5f;
-  color: white;
-}
-.theme-sheet-check {
-  position: absolute;
-  right: 11px;
-  bottom: 6px;
-  color: #172c24;
-  font-weight: 800;
 }
 .active-filter {
   background: #161a1d !important;
