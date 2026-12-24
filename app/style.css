@@ -2599,6 +2599,13 @@ body {
   background: white;
   box-shadow: 0 1px 4px #234b360a;
 }
+.theme-confirm[aria-disabled="true"] {
+  background: #d8dad8;
+  cursor: default;
+}
+.theme-confirm[aria-disabled="true"] p {
+  color: #676b66;
+}
 .active-filter {
   background: #161a1d !important;
   border-color: #161a1d !important;

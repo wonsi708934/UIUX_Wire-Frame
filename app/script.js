@@ -156,28 +156,46 @@ function themePicker(root, kind, onConfirm) {
   const onboarding = kind === "onboarding";
   const ocean = layer(onboarding ? 11199 : 12430, root);
   const field = layer(onboarding ? 11271 : 12486, root);
+  const confirm = layer(onboarding ? 11489 : 12726, root);
+  const fieldIndicator = onboarding ? layer(11276, root) : null;
+  const oceanIndicator = onboarding ? layer(11204, root) : null;
+  const checked = oceanIndicator?.firstElementChild ?? layer(12723, root);
+  const unchecked = fieldIndicator?.firstElementChild;
+  let fieldSelected = true;
   ocean.classList.add("theme-card");
   field.classList.add("theme-card");
   ocean.setAttribute("aria-pressed", "false");
-  field.setAttribute("aria-pressed", "true");
-  if (onboarding) {
-    const oceanIndicator = layer(11204, root);
-    const fieldIndicator = layer(11276, root);
-    const checked = oceanIndicator.firstElementChild;
-    oceanIndicator.replaceChildren(fieldIndicator.firstElementChild);
-    fieldIndicator.replaceChildren(checked);
+  confirm.classList.add("theme-confirm");
+  if (onboarding) oceanIndicator.replaceChildren(unchecked);
+
+  function setFieldSelected(selected) {
+    fieldSelected = selected;
+    field.setAttribute("aria-pressed", String(selected));
+    confirm.setAttribute("aria-disabled", String(!selected));
+    if (onboarding) {
+      fieldIndicator.replaceChildren(selected ? checked : unchecked.cloneNode(true));
+    } else {
+      checked.hidden = !selected;
+    }
   }
 
-  control(ocean, grayLine, "바닷속·빙하");
-  control(field, () => ocean.classList.remove("unlinked-active"), "들판·하늘");
-  const confirm = layer(onboarding ? 11489 : 12726, root);
+  control(ocean, () => {
+    setFieldSelected(false);
+    grayLine(ocean);
+  }, "바닷속·빙하");
+  control(field, () => {
+    ocean.classList.remove("unlinked-active");
+    setFieldSelected(true);
+  }, "들판·하늘");
   control(confirm, () => {
+    if (!fieldSelected) return;
     state.theme = "field";
     state.homeFilter = "all";
     state.dexFilter = "all";
     saveProgress();
     onConfirm();
   });
+  setFieldSelected(true);
 }
 
 function setupOnboarding() {
