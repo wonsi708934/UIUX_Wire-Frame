@@ -2674,39 +2674,6 @@ body {
   pointer-events: auto;
   display: grid;
 }
-.ocean-home {
-  transform: scale(1.007);
-  transform-origin: top left;
-}
-.ocean-scene {
-  position: absolute;
-  inset: 0 0 62px;
-  background: linear-gradient(#dceef1 0 31%, #a4cdd3 56%, #79bbc4);
-}
-.ocean-art {
-  position: absolute !important;
-  top: 194px;
-  left: 0;
-  border-radius: 0 !important;
-  transform: scale(1.185);
-  transform-origin: top left;
-}
-.ocean-animal {
-  position: absolute;
-  top: 369px;
-  width: 108px;
-  min-height: 36px;
-  border-radius: 18px;
-  background: #fffbef;
-  font-size: 14px;
-  font-weight: 600;
-}
-.ocean-animal:first-of-type {
-  left: 48px;
-}
-.ocean-animal:last-of-type {
-  right: 43px;
-}
 @media (prefers-reduced-motion: reduce) {
   .screen-enter, .splash-wave-light, .splash-wave-dark, .splash-character, .splash-sprout, .splash-eye {
     animation: none;

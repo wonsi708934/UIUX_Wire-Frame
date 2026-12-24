@@ -7,10 +7,10 @@ const statusMessage = document.querySelector("#status-message");
 const periodNames = ["day", "evening", "night", "dawn"];
 const periodLabels = ["낮", "해질녘", "한밤중", "새벽"];
 const periodControls = [
-  { view: 9367, rabbit: [9554, 9587], lion: [9569, 9602], hint: 9621, book: 9644 },
-  { view: 9694, rabbit: [9881, 9914], lion: [9896, 9929], hint: 9956, book: 9972 },
-  { view: 10022, rabbit: [10105, 10072], lion: [10124, 10087], hint: 10155, book: 10171 },
-  { view: 10271, rabbit: [10326, 10293], lion: [10345, 10308], hint: 10376, book: 10392 },
+  { rabbit: [9554, 9587], lion: [9569, 9602], hint: 9621, book: 9644 },
+  { rabbit: [9881, 9914], lion: [9896, 9929], hint: 9956, book: 9972 },
+  { rabbit: [10105, 10072], lion: [10124, 10087], hint: 10155, book: 10171 },
+  { rabbit: [10326, 10293], lion: [10345, 10308], hint: 10376, book: 10392 },
 ];
 const navigation = { "홈": "home", "가이드": "guide", "나의 서식지": "habitat" };
 const routes = new Set(["onboarding", "home", "guide", "tutorial", "habitat", "dex"]);
@@ -29,7 +29,7 @@ function loadProgress() {
 const progress = loadProgress();
 const state = {
   route: "splash",
-  theme: progress.theme === "field" || progress.theme === "ocean" ? progress.theme : null,
+  theme: progress.theme === "field" ? "field" : null,
   mode: progress.mode === "handsfree" ? "handsfree" : "basic",
   tasks: Number.isInteger(progress.tasks) ? Math.min(3, Math.max(0, progress.tasks)) : 0,
   review: reviewItems.map((_, index) => progress.review?.[index] === true),
@@ -152,47 +152,37 @@ function setupSplash() {
   splashTimer = setTimeout(() => next(true), splashHoldMs);
 }
 
-function themePicker(root, kind, selected, onConfirm) {
+function themePicker(root, kind, onConfirm) {
   const onboarding = kind === "onboarding";
-  const cards = (onboarding ? [11199, 11271] : [12430, 12486]).map(id => layer(id, root));
-  const keys = ["ocean", "field"];
-  const indicators = onboarding ? [layer(11204, root), layer(11276, root)] : [];
-  const originalIcons = indicators.map(indicator => indicator.firstElementChild.cloneNode(true));
-  const sheetCheck = !onboarding && layer(12723, root);
-
-  function update() {
-    cards.forEach((card, index) => {
-      const isSelected = selected === keys[index];
-      card.classList.add("theme-card");
-      card.setAttribute("aria-pressed", String(isSelected));
-      if (onboarding) {
-        const icon = originalIcons[isSelected ? 0 : 1].cloneNode(true);
-        icon.removeAttribute("data-node-id");
-        indicators[index].replaceChildren(icon);
-      } else if (isSelected) {
-        card.lastElementChild.append(sheetCheck);
-      }
-    });
+  const ocean = layer(onboarding ? 11199 : 12430, root);
+  const field = layer(onboarding ? 11271 : 12486, root);
+  ocean.classList.add("theme-card");
+  field.classList.add("theme-card");
+  ocean.setAttribute("aria-pressed", "false");
+  field.setAttribute("aria-pressed", "true");
+  if (onboarding) {
+    const oceanIndicator = layer(11204, root);
+    const fieldIndicator = layer(11276, root);
+    const checked = oceanIndicator.firstElementChild;
+    oceanIndicator.replaceChildren(fieldIndicator.firstElementChild);
+    fieldIndicator.replaceChildren(checked);
   }
 
-  cards.forEach((card, index) => control(card, () => {
-    selected = keys[index];
-    update();
-  }, index === 0 ? "바닷속·빙하" : "들판·하늘"));
+  control(ocean, grayLine, "바닷속·빙하");
+  control(field, () => ocean.classList.remove("unlinked-active"), "들판·하늘");
   const confirm = layer(onboarding ? 11489 : 12726, root);
   control(confirm, () => {
-    state.theme = selected;
+    state.theme = "field";
     state.homeFilter = "all";
     state.dexFilter = "all";
     saveProgress();
     onConfirm();
   });
-  update();
 }
 
 function setupOnboarding() {
   control(layer(11189), () => navigate("splash", { replace: true }), "뒤로가기");
-  themePicker(screen, "onboarding", state.theme ?? "ocean", () => navigate("home", { replace: true }));
+  themePicker(screen, "onboarding", () => navigate("home", { replace: true }));
 }
 
 function setFilter(controlElement, active) {
@@ -202,20 +192,9 @@ function setFilter(controlElement, active) {
 }
 
 function setupHome() {
-  const ocean = state.theme === "ocean";
-  const preview = layer(13751);
   const themeTrigger = layer(13745);
   const filters = [[13739, "all"], [13741, "first"], [13743, "second"]];
   const stickers = [layer(13935), layer(13947)];
-  if (ocean) {
-    const illustration = layer(11208, template("onboarding"));
-    illustration.classList.add("ocean-home");
-    stickers[0] = layer(11252, illustration);
-    stickers[1] = layer(11262, illustration);
-    preview.replaceChildren(illustration);
-    layer(13742).textContent = "고래";
-    layer(13744).textContent = "물개";
-  }
 
   function update() {
     filters.forEach(([id, key]) => setFilter(layer(id), key === state.homeFilter));
@@ -229,7 +208,7 @@ function setupHome() {
   control(themeTrigger, () => {
     const panel = openModal("theme-sheet", "테마 선택", { height: 330 });
     control(layer(12425, panel), () => closeModal(), "닫기");
-    themePicker(panel, "sheet", state.theme ?? "field", () => show("home"));
+    themePicker(panel, "sheet", () => show("home"));
   }, "테마 선택");
   control(layer(13673), grayLine, "알림");
   control(layer(13696), () => enterFrom("tutorial"));
@@ -253,36 +232,16 @@ function setupGuide() {
 
 function setupHabitat() {
   const current = periodControls[state.time];
-  const first = screen.firstElementChild;
-  const ocean = state.theme === "ocean";
-  const hint = layer(current.hint);
   const clock = [...screen.querySelectorAll(".system-chrome p")].find(p => /^\d{1,2}:\d{2}$/.test(p.textContent.trim()));
-  if (ocean) {
-    const scene = document.createElement("div");
-    scene.className = "ocean-scene";
-    const illustration = layer(11208, template("onboarding"));
-    illustration.classList.add("ocean-art");
-    scene.append(illustration);
-    for (const label of ["고래", "물개"]) {
-      const animal = document.createElement("button");
-      animal.className = "ocean-animal";
-      animal.textContent = label;
-      scene.append(animal);
-      control(animal, grayLine);
-    }
-    [current.view, ...current.rabbit, ...current.lion].forEach(id => layer(id)?.remove());
-    first.prepend(scene);
-  } else {
-    for (const id of current.rabbit) control(layer(id), openRabbit, "토끼 상세 정보");
-    for (const id of current.lion) control(layer(id), grayLine, "사자");
-    control(clock, () => {
-      state.time = (state.time + 1) % periodNames.length;
-      show("habitat");
-      announce(periodLabels[state.time]);
-    }, `${periodLabels[state.time]} · 서식지 시간대 변경`);
-  }
-  control(hint, grayLine, "동물을 톡 눌러보세요");
-  control(layer(current.book), ocean ? grayLine : () => enterFrom("dex"), "동물 도감");
+  for (const id of current.rabbit) control(layer(id), openRabbit, "토끼 상세 정보");
+  for (const id of current.lion) control(layer(id), grayLine, "사자");
+  control(clock, () => {
+    state.time = (state.time + 1) % periodNames.length;
+    show("habitat");
+    announce(periodLabels[state.time]);
+  }, `${periodLabels[state.time]} · 서식지 시간대 변경`);
+  control(layer(current.hint), grayLine, "동물을 톡 눌러보세요");
+  control(layer(current.book), () => enterFrom("dex"), "동물 도감");
 }
 
 function openRabbit() {
