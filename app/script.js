@@ -16,6 +16,7 @@ const navigation = { "홈": "home", "가이드": "guide", "나의 서식지": "h
 const routes = new Set(["onboarding", "home", "guide", "tutorial", "habitat", "dex"]);
 const lessonTaskIds = [12898, 12912, 12923];
 const reviewItems = ["배경이 자연스럽게 배치되었어요.", "동물을 놓을 공간이 남아 있어요."];
+const splashHoldMs = 2700;
 
 function loadProgress() {
   try {
@@ -113,11 +114,24 @@ function enterFrom(route) {
 function show(route, dissolve = false) {
   clearTimeout(splashTimer);
   closeModal(false);
+  const previousSplash = dissolve && state.route === "splash" ? screen.firstElementChild : null;
   state.route = route;
   const name = route === "habitat" ? `habitat-${periodNames[state.time]}` : route;
   screen.replaceChildren(template(name));
   viewport.classList.toggle("is-onboarding", route === "onboarding");
-  screen.firstElementChild.classList.add(dissolve ? "splash-dissolve" : "screen-enter");
+  if (previousSplash) {
+    const transition = document.createElement("div");
+    transition.className = "splash-dissolve";
+    transition.inert = true;
+    transition.setAttribute("aria-hidden", "true");
+    transition.append(previousSplash);
+    transition.addEventListener("animationend", event => {
+      if (event.target === transition) transition.remove();
+    });
+    screen.append(transition);
+  } else if (route !== "splash") {
+    screen.firstElementChild.classList.add("screen-enter");
+  }
 
   for (const item of screen.querySelectorAll('[data-name^="메뉴 / "]')) {
     const label = item.dataset.name.slice("메뉴 / ".length);
@@ -133,9 +147,9 @@ function show(route, dissolve = false) {
 }
 
 function setupSplash() {
-  const next = () => navigate(state.theme ? "home" : "onboarding", { replace: true, dissolve: true });
-  control(screen.firstElementChild, next, "틈새로 시작하기");
-  splashTimer = setTimeout(next, 800);
+  const next = dissolve => navigate(state.theme ? "home" : "onboarding", { replace: true, dissolve });
+  control(screen.firstElementChild, () => next(false), "틈새로 시작하기");
+  splashTimer = setTimeout(() => next(true), splashHoldMs);
 }
 
 function themePicker(root, kind, selected, onConfirm) {

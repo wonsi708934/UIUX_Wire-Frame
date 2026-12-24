@@ -2454,7 +2454,71 @@ body {
   animation: screen-enter 220ms ease-out both;
 }
 .splash-dissolve {
-  animation: screen-enter 1.7s ease-out both;
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  background: #fafafa;
+  pointer-events: none;
+  animation: splash-exit 1.7s ease-out both;
+}
+.splash-dissolve > .splash {
+  height: 660px;
+}
+@keyframes splash-exit {
+  to { opacity: 0; }
+}
+.splash {
+  --splash-motion-duration: 2250ms;
+}
+.splash-wave-light { animation-name: splash-wave-light; }
+.splash-wave-dark { animation-name: splash-wave-dark; }
+.splash-character { animation-name: splash-hop; }
+.splash-sprout { animation-name: splash-sprout; }
+.splash-eye { animation-name: splash-blink; }
+.splash-wave-light, .splash-wave-dark, .splash-character, .splash-sprout, .splash-eye {
+  animation-duration: var(--splash-motion-duration);
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+.splash-dissolve :is(.splash-wave-light, .splash-wave-dark, .splash-character, .splash-sprout, .splash-eye) {
+  animation-delay: calc(0ms - var(--splash-motion-duration));
+  animation-play-state: paused;
+}
+@keyframes splash-wave-light {
+  0%, 1.333% { translate: 0 0; }
+  1.333% { animation-timing-function: cubic-bezier(.34, .1, .47, 1); }
+  69.333%, 100% { translate: 25px -792px; }
+}
+@keyframes splash-wave-dark {
+  0%, 10.667% { translate: 0 0; }
+  10.667% { animation-timing-function: cubic-bezier(.37, .05, .48, 1); }
+  80%, 100% { translate: -25px -797px; }
+}
+@keyframes splash-hop {
+  0%, 5.333% { translate: 0 0; }
+  5.333% { animation-timing-function: ease-in-out; }
+  9.778% { translate: 0 2.2px; animation-timing-function: ease-out; }
+  19.111% { translate: 0 -8px; animation-timing-function: ease-in; }
+  28.444% { translate: 0 1.5px; animation-timing-function: ease-out; }
+  33.333% { translate: 0 -1px; animation-timing-function: ease-in-out; }
+  38.222%, 100% { translate: 0 0; }
+}
+@keyframes splash-sprout {
+  0%, 12.889% { translate: 0 0; rotate: 0deg; }
+  12.889% { animation-timing-function: ease-in-out; }
+  20% { translate: 1.411px .276px; rotate: 7deg; animation-timing-function: ease-in-out; }
+  28.889% { translate: -1.639px -.102px; rotate: -8deg; animation-timing-function: ease-in-out; }
+  35.111% { translate: .71px .116px; rotate: 3.5deg; animation-timing-function: ease-in-out; }
+  40.889% { translate: -.306px -.037px; rotate: -1.5deg; animation-timing-function: ease-out; }
+  46.222%, 100% { translate: 0 0; rotate: 0deg; }
+}
+@keyframes splash-blink {
+  0%, 23.111%, 29.778%, 100% { scale: 1; }
+  23.111% { animation-timing-function: ease-in; }
+  25.556%, 26.889% { scale: 1 .16; }
+  26.889% { animation-timing-function: ease-out; }
 }
 @keyframes screen-enter {
   from {
@@ -2644,8 +2708,11 @@ body {
   right: 43px;
 }
 @media (prefers-reduced-motion: reduce) {
-  .screen-enter, .splash-dissolve {
+  .screen-enter, .splash-wave-light, .splash-wave-dark, .splash-character, .splash-sprout, .splash-eye {
     animation: none;
+  }
+  .splash-dissolve {
+    animation-duration: 1ms;
   }
 }
 @property --tw-translate-x {

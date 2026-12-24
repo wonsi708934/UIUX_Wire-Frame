@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#edf1ed">
   <title>틈새로</title>
-  <link rel="stylesheet" href="./style.css">
-  <script src="./script.js?v=home-actions" defer></script>
+  <link rel="stylesheet" href="./style.css?v=splash-motion">
+  <script src="./script.js?v=splash-motion" defer></script>
 </head>
 <body>
   <div class="stage">
@@ -22,17 +22,17 @@
 
   <!-- Figma 화면과 오버레이. 각 레이어의 원본 노드 ID는 script.js의 동작과 연결됩니다. -->
   <template id="screen-splash">
-    <div class="bg-[#fafafa] relative size-full" data-node-id="1525:9027" data-name="디자인 적용 | 스플래시 · 편집 가능 사본">
+    <div class="splash bg-[#fafafa] relative size-full" data-node-id="1525:9027" data-name="디자인 적용 | 스플래시 · 편집 가능 사본">
       <div class="absolute bg-[#fafafa] h-[660px] left-0 top-0 w-[360px]" data-node-id="1525:9028" data-name="배경 / 오프화이트"></div>
       <div class="absolute h-[660px] left-0 overflow-clip top-0 w-[360px]" data-node-id="1525:9029" data-name="배경 효과 / 두 겹의 물결">
-        <div class="absolute h-[875px] left-[-78px] top-[655px] w-[480px]" data-node-id="1525:9033"  data-name="물결 1 / 밝은 세이지">
+        <div class="splash-wave-light absolute h-[875px] left-[-78px] top-[655px] w-[480px]" data-node-id="1525:9033"  data-name="물결 1 / 밝은 세이지">
           <img alt="" class="absolute block inset-0 max-w-none size-full" src="./assets/4ce259330fb0f0d4.svg">
         </div>
-        <div class="absolute h-[875px] left-[-48px] top-[657px] w-[480px]" data-node-id="1525:9038"  data-name="물결 2 / 진한 세이지">
+        <div class="splash-wave-dark absolute h-[875px] left-[-48px] top-[657px] w-[480px]" data-node-id="1525:9038"  data-name="물결 2 / 진한 세이지">
           <img alt="" class="absolute block inset-0 max-w-none size-full" src="./assets/b448c7fb39adea1a.svg">
         </div>
       </div>
-      <div class="absolute h-[144px] left-[80px] overflow-clip top-[204px] w-[204px]" data-node-id="1525:9047"  data-name="캐릭터 일러스트 / 원본 트레이싱">
+      <div class="splash-character absolute h-[144px] left-[80px] overflow-clip top-[204px] w-[204px]" data-node-id="1525:9047"  data-name="캐릭터 일러스트 / 원본 트레이싱">
         <div class="absolute h-[144.5px] left-0 overflow-clip top-0 w-[204px]" data-node-id="1525:9048" data-name="01 책 / 표지·페이지·필기">
           <div class="absolute inset-[40.17%_55.14%_7.1%_2.5%]" data-node-id="1525:9049" data-name="Group">
             <div class="absolute inset-[-1.3%_-1.15%_-1.49%_-1.31%]">
@@ -44,7 +44,7 @@
           <img alt="" class="absolute block inset-0 max-w-none size-full" src="./assets/c708bdb4a18bc8e0.svg">
         </div>
         <div class="absolute h-[144.5px] left-0 overflow-clip top-0 w-[204px]" data-node-id="1525:9058" data-name="03 새싹 / 줄기·잎">
-          <div class="absolute inset-[6.79%_32.85%_77.06%_57.7%]" data-node-id="1525:9073"  data-name="Group">
+          <div class="splash-sprout absolute inset-[6.79%_32.85%_77.06%_57.7%]" data-node-id="1525:9073"  data-name="Group">
             <div class="absolute inset-[-3.64%_-4.41%]">
               <img alt="" class="block max-w-none size-full" src="./assets/22f194b79f0b81d7.svg">
             </div>
@@ -55,10 +55,10 @@
         </div>
         <div class="absolute h-[144.5px] left-0 overflow-clip top-0 w-[204px]" data-node-id="1525:9079" data-name="05 표정 / 눈·입">
           <div class="absolute contents inset-[43.14%_35.28%_47.45%_50.42%]" data-node-id="1525:9080" data-name="Group">
-            <div class="absolute inset-[43.14%_47.08%_52.94%_50.42%]" data-node-id="1525:9086"  data-name="Vector">
+            <div class="splash-eye absolute inset-[43.14%_47.08%_52.94%_50.42%]" data-node-id="1525:9086"  data-name="Vector">
               <img alt="" class="absolute block inset-0 max-w-none size-full" src="./assets/ad57af0ee94debe6.svg">
             </div>
-            <div class="absolute inset-[43.53%_35.28%_52.16%_61.94%]" data-node-id="1525:9092"  data-name="Vector">
+            <div class="splash-eye absolute inset-[43.53%_35.28%_52.16%_61.94%]" data-node-id="1525:9092"  data-name="Vector">
               <img alt="" class="absolute block inset-0 max-w-none size-full" src="./assets/c7ecbd4161dea6c3.svg">
             </div>
             <div class="absolute bottom-[47.45%] left-[53.89%] right-[40%] top-1/2" data-node-id="1525:9093" data-name="Vector">
